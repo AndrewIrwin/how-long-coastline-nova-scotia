@@ -1,6 +1,6 @@
 # How long is the coastline of Nova Scotia?
 
-By [Andrew Irwin](https://github.com/AndrewIrwin)
+By [Andrew Irwin](https://github.com/AndrewIrwin) (actually Claude Opus 5.6 with prompts by Andrew)
 
 It depends on the ruler. With a 50 km ruler, the Atlantic coast of mainland Nova Scotia is about 435 km long. With a 1 km ruler it is 1,636 km, and with a 100 m ruler it is 2,550 km.
 

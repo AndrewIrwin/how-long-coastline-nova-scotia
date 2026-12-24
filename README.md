@@ -6,11 +6,13 @@ It depends on the ruler. With a 50 km ruler, the Atlantic coast of mainland Nova
 
 This repository measures five sections of the coast with rulers from 50 km down to 50 m and estimates the fractal dimension of each. A smooth line has dimension 1, and a more crinkled coast has a higher one. The Atlantic mainland is more crinkled than the Bay of Fundy or Gulf of St. Lawrence coasts.
 
+It then does the same for [Labrador, British Columbia and the three territories](#beyond-nova-scotia), and [counts Canada's sea islands by area](#canadas-sea-islands).
+
 ![Map of the coast sections, coast length against ruler size, and fractal dimension by section](results/nova_scotia_coast_fractal.png)
 
 *The grey band in panel b marks rulers under 50 m, which are too fine for the data to be relied on. In panel c, the upper row for each coast covers 1–50 km and the lower row 0.1–1 km.*
 
-## Results
+## Nova Scotia: results
 
 ### Coast length (km)
 
@@ -49,7 +51,7 @@ More scale ranges, R² values and bootstrap intervals are in [`results/dimension
 - **The largest rulers are rough.** At 15–50 km, only a few dozen steps or fewer span each coast.
 - **The two methods differ** by up to 0.15 over 1–50 km, so treat the second decimal place with caution.
 
-## The coast sections
+## Nova Scotia: coast sections
 
 | Section | From | To |
 |---|---|---|
@@ -62,7 +64,7 @@ More scale ranges, R² values and bootstrap intervals are in [`results/dimension
 
 Atlantic Cape Breton crosses the two channels into Bras d'Or Lake and follows the sea side of Boularderie Island between them.
 
-## Method
+## Nova Scotia: method
 
 1. **Coastline.** Coastline and tidal-river bank lines come from the Nova Scotia Topographic DataBase (1:10,000), with a point about every 6 m. The pieces are joined into one line from border to border, bridging small gaps, and cut at the headlands above.
 2. **Length.** The divider method walks along the coast in straight steps of a fixed size. Each length is the average over 40 starting points.
@@ -78,6 +80,103 @@ Distances use a conformal conic projection centred on the province.
 
 Both comparisons are in [`results/sensitivity_length_km.csv`](results/sensitivity_length_km.csv) and [`results/sensitivity_dimension.csv`](results/sensitivity_dimension.csv).
 
+## Beyond Nova Scotia
+
+![Map of the mainland coasts measured, coast length against ruler size, and fractal dimension by coast](results/canada_coast_fractal.png)
+
+*In panel c, the upper row for each coast covers 1–50 km and the lower row 0.1–1 km.*
+
+### Mainland coast length (km)
+
+| Ruler | Labrador | British Columbia | Yukon | Northwest Territories | Nunavut |
+|---:|---:|---:|---:|---:|---:|
+| 50 km | 1,681 | 1,628 | 204 | 1,077 | 6,120 |
+| 20 km | 2,602 | 2,923 | 208 | 1,333 | 7,731 |
+| 10 km | 3,574 | 3,830 | 218 | 1,701 | 9,186 |
+| 5 km | 4,477 | 4,748 | 237 | 1,998 | 10,840 |
+| 2 km | 5,715 | 5,628 | 278 | 2,537 | 13,278 |
+| 1 km | 6,505 | 6,176 | 306 | 2,985 | 15,278 |
+| 500 m | 7,160 | 6,636 | 337 | 3,364 | 17,238 |
+| 200 m | 7,860 | 7,132 | 361 | 3,711 | 19,654 |
+| 100 m | 8,258 | 7,444 | 374 | 3,879 | 21,051 |
+
+**These are mainland coasts only.** Vancouver Island, Haida Gwaii and the whole Arctic Archipelago are left out, and they hold most of the shoreline of British Columbia and Nunavut. The [island section](#canadas-sea-islands) covers them.
+
+All 26 ruler sizes are in [`results/canada_length_km.csv`](results/canada_length_km.csv).
+
+### Fractal dimension
+
+Each cell gives the divider estimate, then the box-counting estimate.
+
+| Scale range | Labrador | British Columbia | Yukon | Northwest Territories | Nunavut |
+|---|---:|---:|---:|---:|---:|
+| 1–50 km | 1.35 / 1.33 | 1.33 / 1.32 | 1.11 / 1.04 | 1.27 / 1.24 | 1.24 / 1.23 |
+| 0.1–1 km | 1.10 / 1.10 | 1.08 / 1.09 | 1.08 / 1.11 | 1.11 / 1.11 | 1.14 / 1.13 |
+
+The deeply indented coasts of Labrador and British Columbia have the highest dimensions above 1 km. Both are much smoother below 1 km. Yukon's short coast is close to a smooth line at large scales. More scale ranges, R² values and bootstrap intervals are in [`results/canada_dimension.csv`](results/canada_dimension.csv).
+
+### How these were measured
+
+The methods are the same as for Nova Scotia, but the data is not. These coasts come from the federal CanVec series (1:50,000), because the provincial database only covers Nova Scotia.
+
+- **Compare with care.** CanVec is coarser and leaves out most tidal rivers. The fair comparison is with the CanVec rows for Nova Scotia in [`results/sensitivity_length_km.csv`](results/sensitivity_length_km.csv) and [`results/sensitivity_dimension.csv`](results/sensitivity_dimension.csv). On that basis the Atlantic mainland's divider dimension is 1.34 over 1–50 km and 1.18 over 0.1–1 km.
+- **Nothing below 100 m.** The stored coasts are simplified by 15 m, about the accuracy of the source. This shortens them by less than 1% with a 100 m ruler.
+
+| Coast | From | To |
+|---|---|---|
+| Labrador | Quebec border at Blanc-Sablon | McLelan Strait, near Cape Chidley |
+| British Columbia | US border at Boundary Bay | Head of Portland Canal, at Stewart |
+| Yukon | Alaska border | Northwest Territories border |
+| Northwest Territories | Yukon border | Nunavut border |
+| Nunavut | Northwest Territories border | Manitoba border on Hudson Bay |
+
+British Columbia's coast crosses Point Roberts, which is in the United States, in a straight line.
+
+## Canada's sea islands
+
+CanVec shows **133,178 islands** in Canada's seas. Together they cover about 1.61 million km² and have 256,600 km of shoreline. Most are tiny: about two-thirds are smaller than 0.01 km² (one hectare), while the four largest hold nearly two-thirds of the area.
+
+![Number of islands by area, and the cumulative count for each ocean](results/canada_islands_by_area.png)
+
+| Area (km²) | Islands | Arctic | Atlantic | Pacific | Total area (km²) |
+|---|---:|---:|---:|---:|---:|
+| Under 0.0001 (100 m²) | 405 | 46 | 106 | 253 | 0.02 |
+| 0.0001–0.001 | 29,929 | 9,206 | 10,547 | 10,176 | 17 |
+| 0.001–0.01 | 58,620 | 32,120 | 13,286 | 13,214 | 216 |
+| 0.01–0.1 | 31,143 | 22,084 | 5,464 | 3,595 | 1,010 |
+| 0.1–1 | 9,798 | 7,180 | 1,786 | 832 | 2,990 |
+| 1–10 | 2,489 | 1,790 | 502 | 197 | 7,452 |
+| 10–100 | 617 | 422 | 106 | 89 | 17,673 |
+| 100–1,000 | 130 | 77 | 16 | 37 | 36,717 |
+| 1,000–10,000 | 30 | 23 | 2 | 5 | 92,764 |
+| 10,000–100,000 | 13 | 12 | 0 | 1 | 412,280 |
+| Over 100,000 | 4 | 3 | 1 | 0 | 1,041,400 |
+| **All** | **133,178** | **72,963** | **31,816** | **28,399** | **1,612,518** |
+
+Every island, with its area, perimeter, location and ocean, is in `data/canada_sea_islands.csv.gz`.
+
+### How the count grows as islands get smaller
+
+The number of islands larger than area *A* falls roughly as *A*<sup>−0.61</sup> between 0.01 and 1,000 km². Each tenfold drop in area gives about four times as many islands. This number–area pattern is known as Korčák's law, which [Mandelbrot (1975)](https://doi.org/10.1073/pnas.72.10.3825) linked to the fractal shape of coastlines.
+
+It is not an exact power law. The exponent is 0.61 in the Arctic, 0.72 in the Atlantic and 0.54 in the Pacific. The curve flattens below about 0.01 km², where a 1:50,000 map leaves out many islets, so **the true number of small islands is higher than shown**. Counts above 0.01 km² (44,224 islands) are the ones to rely on.
+
+### What counts as an island
+
+An island here is any piece of land completely surrounded by water that CanVec labels as ocean.
+
+- **Joined to the mainland:** Cape Breton Island is not counted, because the Canso Causeway connects it. Islands joined by other causeways are left out in the same way. Prince Edward Island is counted.
+- **Rivers and lakes:** Islands in the Great Lakes, other fresh water and the St. Lawrence River are not counted. CanVec labels the St. Lawrence as river as far east as Anticosti Island (about 64.6° W), so everything upstream is out, from the Sept-Îles to Île d'Orléans.
+- **Deltas:** Mackenzie Delta islands bordered by river channels are not counted.
+- **Oceans:** Arctic includes Hudson, James and Ungava Bays. Atlantic includes the Gulf of St. Lawrence and Labrador.
+
+### Checks and corrections
+
+- **Published figures.** The Atlas of Canada lists [52,455 islands](https://www150.statcan.gc.ca/n1/pub/11-402-x/2012000/chap/geo/geo-eng.htm) with a [total area of 1,606,114 km²](https://islandstudies.com/?p=1049). The area here is within 0.4%. The count is about two and a half times higher, most likely because this map shows more small islands.
+- **Large islands.** Islands over 10 km² were compared with the global GSHHG shoreline. No sizeable sea island turned out to be missing. The differences were mostly islands drawn as joined in one source and split in the other, islands tied to the shore, and islands in river deltas.
+- **Mislabelled sea.** Much of New Brunswick's sea is labelled "Not Identified" in CanVec. `canada.py` adds it back, so Grand Manan and other islands there are counted.
+- **Blank map sheets.** Three empty offshore map sheets looked like islands and were removed.
+
 ## Run it yourself
 
 This needs Python 3.10 or later.
@@ -89,9 +188,14 @@ pip install -r requirements.txt
 
 python coastline.py              # measure the included coastline (about 30 seconds)
 python coastline.py --from-source   # download the government data and rebuild everything
+
+python canada.py                 # the other coasts and the islands (about a minute)
+python canada.py --from-source   # rebuild those from CanVec (half an hour or more)
 ```
 
-The second form downloads about 140 MB into `downloads/`, which git ignores. The government data may have been updated since, so results could shift slightly. It also re-runs the estuary and CanVec comparisons.
+`coastline.py --from-source` downloads about 140 MB into `downloads/`, which git ignores. The government data may have been updated since, so results could shift slightly. It also re-runs the estuary and CanVec comparisons.
+
+`canada.py --from-source` reads about 6 GB from the federal server, keeps only the sea polygons, and needs several gigabytes of memory.
 
 To cut the coast somewhere else, change the coordinates in `CUTS` at the top of `coastline.py` and run it with `--from-source`.
 
@@ -99,16 +203,19 @@ To cut the coast somewhere else, change the coordinates in `CUTS` at the top of 
 
 | Path | Contents |
 |---|---|
-| `coastline.py` | The whole analysis |
-| `data/nova_scotia_coast_sections.geojson.zip` | The six coast sections at full detail, longitude and latitude (6 MB) |
-| `results/` | Tables and figure written by `coastline.py` |
+| `coastline.py` | The Nova Scotia analysis, and the measuring methods |
+| `canada.py` | The other coasts and the island count |
+| `data/nova_scotia_coast_sections.geojson.zip` | The six Nova Scotia sections at full detail, longitude and latitude (6 MB) |
+| `data/canada_coast_sections.geojson.zip` | The five other mainland coasts, simplified by 15 m (2 MB) |
+| `data/canada_sea_islands.csv.gz` | One row for each sea island (1 MB) |
+| `results/` | Tables and figures written by the two scripts. Files starting `canada_` come from `canada.py` |
 
 ## Data sources and licences
 
 Data downloaded 24 December 2026.
 
 - [Nova Scotia Topographic DataBase – Water Features (Line Layer)](https://data.novascotia.ca/datasets/fpca-jrmt). Contains information licensed under the [Open Government Licence – Nova Scotia](https://support.novascotia.ca/services/open-data-portal-licence). The file in `data/` is adapted from this source.
-- [CanVec Series – Hydrographic Features, 1:50,000](https://open.canada.ca/data/en/dataset/9d96e8c9-22fe-4ad2-b5e8-94a6991b744b), Natural Resources Canada. Contains information licensed under the [Open Government Licence – Canada](https://open.canada.ca/en/open-government-licence-canada). Used for comparison only and not included here.
+- [CanVec Series – Hydrographic Features, 1:50,000](https://open.canada.ca/data/en/dataset/9d96e8c9-22fe-4ad2-b5e8-94a6991b744b), Natural Resources Canada. Contains information licensed under the [Open Government Licence – Canada](https://open.canada.ca/en/open-government-licence-canada). The `canada_` files in `data/` are adapted from this source. For Nova Scotia it is used for comparison only.
 
 ## Licence
 

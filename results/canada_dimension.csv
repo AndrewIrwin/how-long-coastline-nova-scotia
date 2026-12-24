@@ -1,0 +1,41 @@
+section,method,from_km,to_km,dimension,r_squared,ci_low,ci_high
+Labrador,divider,1.0,50,1.3539,0.9775,,
+Labrador,divider,10.0,50,1.4574,0.9951,,
+Labrador,divider,1.0,10,1.2601,0.9869,1.2323,1.2855
+Labrador,divider,0.1,1,1.1031,0.9859,1.0852,1.1232
+Labrador,box,1.0,50,1.328,0.9999,,
+Labrador,box,10.0,50,1.3089,0.9997,,
+Labrador,box,1.0,10,1.3127,0.9996,,
+Labrador,box,0.1,1,1.0951,0.9998,,
+British Columbia,divider,1.0,50,1.3339,0.9347,,
+British Columbia,divider,10.0,50,1.56,0.9834,,
+British Columbia,divider,1.0,10,1.2031,0.9763,1.1793,1.2268
+British Columbia,divider,0.1,1,1.0804,0.9921,1.0689,1.0922
+British Columbia,box,1.0,50,1.3206,0.9997,,
+British Columbia,box,10.0,50,1.3611,1.0,,
+British Columbia,box,1.0,10,1.2839,0.9998,,
+British Columbia,box,0.1,1,1.088,0.9998,,
+Yukon,divider,1.0,50,1.1093,0.9258,,
+Yukon,divider,10.0,50,1.0342,0.6683,,
+Yukon,divider,1.0,10,1.1557,0.9863,1.0734,1.1943
+Yukon,divider,0.1,1,1.0847,0.9788,1.0515,1.1249
+Yukon,box,1.0,50,1.0376,0.9991,,
+Yukon,box,10.0,50,0.9562,0.9992,,
+Yukon,box,1.0,10,1.0816,0.9999,,
+Yukon,box,0.1,1,1.11,0.9999,,
+Northwest Territories,divider,1.0,50,1.267,0.9968,,
+Northwest Territories,divider,10.0,50,1.2858,0.9774,,
+Northwest Territories,divider,1.0,10,1.2529,0.9984,1.182,1.3218
+Northwest Territories,divider,0.1,1,1.1093,0.9704,1.0897,1.1301
+Northwest Territories,box,1.0,50,1.2351,0.9999,,
+Northwest Territories,box,10.0,50,1.2584,0.9999,,
+Northwest Territories,box,1.0,10,1.2237,1.0,,
+Northwest Territories,box,0.1,1,1.1107,0.9997,,
+Nunavut mainland,divider,1.0,50,1.2379,0.998,,
+Nunavut mainland,divider,10.0,50,1.2567,0.9973,,
+Nunavut mainland,divider,1.0,10,1.221,0.9984,1.1996,1.2468
+Nunavut mainland,divider,0.1,1,1.1404,0.9895,1.1206,1.164
+Nunavut mainland,box,1.0,50,1.231,1.0,,
+Nunavut mainland,box,10.0,50,1.2434,1.0,,
+Nunavut mainland,box,1.0,10,1.2191,1.0,,
+Nunavut mainland,box,0.1,1,1.1333,0.9998,,

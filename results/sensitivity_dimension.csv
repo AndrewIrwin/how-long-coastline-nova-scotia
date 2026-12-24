@@ -1,0 +1,33 @@
+shoreline,section,method,from_km,to_km,dimension,r_squared
+"NSTDB 1:10,000, estuaries closed",Bay of Fundy,divider,1.0,50,1.1668,0.9493
+"NSTDB 1:10,000, estuaries closed",Bay of Fundy,divider,10.0,50,1.2565,0.9736
+"NSTDB 1:10,000, estuaries closed",Bay of Fundy,divider,1.0,10,1.1066,0.9899
+"NSTDB 1:10,000, estuaries closed",Bay of Fundy,divider,0.1,1,1.0797,0.9993
+"NSTDB 1:10,000, estuaries closed",Gulf of Maine,divider,1.0,50,1.3028,0.9866
+"NSTDB 1:10,000, estuaries closed",Gulf of Maine,divider,10.0,50,1.2151,0.8941
+"NSTDB 1:10,000, estuaries closed",Gulf of Maine,divider,1.0,10,1.2951,0.9911
+"NSTDB 1:10,000, estuaries closed",Gulf of Maine,divider,0.1,1,1.1878,0.997
+"NSTDB 1:10,000, estuaries closed",Atlantic mainland,divider,1.0,50,1.3448,0.9863
+"NSTDB 1:10,000, estuaries closed",Atlantic mainland,divider,10.0,50,1.2189,0.9391
+"NSTDB 1:10,000, estuaries closed",Atlantic mainland,divider,1.0,10,1.3601,0.9952
+"NSTDB 1:10,000, estuaries closed",Atlantic mainland,divider,0.1,1,1.1887,0.9934
+"NSTDB 1:10,000, estuaries closed",Gulf of St. Lawrence,divider,1.0,50,1.1919,0.977
+"NSTDB 1:10,000, estuaries closed",Gulf of St. Lawrence,divider,10.0,50,1.1044,0.9685
+"NSTDB 1:10,000, estuaries closed",Gulf of St. Lawrence,divider,1.0,10,1.2248,0.9942
+"NSTDB 1:10,000, estuaries closed",Gulf of St. Lawrence,divider,0.1,1,1.1324,0.9895
+"CanVec 1:50,000",Bay of Fundy,divider,1.0,50,1.1683,0.9526
+"CanVec 1:50,000",Bay of Fundy,divider,10.0,50,1.2512,0.9699
+"CanVec 1:50,000",Bay of Fundy,divider,1.0,10,1.1086,0.9888
+"CanVec 1:50,000",Bay of Fundy,divider,0.1,1,1.0702,0.9925
+"CanVec 1:50,000",Gulf of Maine,divider,1.0,50,1.2664,0.9881
+"CanVec 1:50,000",Gulf of Maine,divider,10.0,50,1.2138,0.8927
+"CanVec 1:50,000",Gulf of Maine,divider,1.0,10,1.2664,0.9846
+"CanVec 1:50,000",Gulf of Maine,divider,0.1,1,1.1376,0.9964
+"CanVec 1:50,000",Atlantic mainland,divider,1.0,50,1.3416,0.9858
+"CanVec 1:50,000",Atlantic mainland,divider,10.0,50,1.2146,0.9389
+"CanVec 1:50,000",Atlantic mainland,divider,1.0,10,1.3552,0.9944
+"CanVec 1:50,000",Atlantic mainland,divider,0.1,1,1.1799,0.9927
+"CanVec 1:50,000",Gulf of St. Lawrence,divider,1.0,50,1.195,0.9819
+"CanVec 1:50,000",Gulf of St. Lawrence,divider,10.0,50,1.1095,0.9524
+"CanVec 1:50,000",Gulf of St. Lawrence,divider,1.0,10,1.2079,0.9936
+"CanVec 1:50,000",Gulf of St. Lawrence,divider,0.1,1,1.1204,0.9867

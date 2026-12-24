@@ -1,0 +1,8 @@
+matplotlib
+numba
+numpy
+pandas
+pyproj
+pyshp
+scipy
+shapely

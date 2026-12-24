@@ -1,0 +1,41 @@
+section,method,from_km,to_km,dimension,r_squared,ci_low,ci_high
+Bay of Fundy,divider,1.0,50,1.2532,0.97,,
+Bay of Fundy,divider,10.0,50,1.3473,0.9846,,
+Bay of Fundy,divider,1.0,10,1.1792,0.991,1.1173,1.2311
+Bay of Fundy,divider,0.1,1,1.1224,0.9959,1.0887,1.1465
+Bay of Fundy,box,1.0,50,1.2218,0.9997,,
+Bay of Fundy,box,10.0,50,1.2561,0.9996,,
+Bay of Fundy,box,1.0,10,1.1856,0.9997,,
+Bay of Fundy,box,0.1,1,1.1198,1.0,,
+Gulf of St. Lawrence,divider,1.0,50,1.2613,0.9805,,
+Gulf of St. Lawrence,divider,10.0,50,1.1449,0.9229,,
+Gulf of St. Lawrence,divider,1.0,10,1.2853,0.9952,1.2069,1.3465
+Gulf of St. Lawrence,divider,0.1,1,1.1612,0.9883,1.1335,1.1837
+Gulf of St. Lawrence,box,1.0,50,1.1784,0.9995,,
+Gulf of St. Lawrence,box,10.0,50,1.1136,0.9992,,
+Gulf of St. Lawrence,box,1.0,10,1.2177,1.0,,
+Gulf of St. Lawrence,box,0.1,1,1.1728,0.9999,,
+Atlantic mainland,divider,1.0,50,1.3826,0.9882,,
+Atlantic mainland,divider,10.0,50,1.2776,0.9162,,
+Atlantic mainland,divider,1.0,10,1.3733,0.9909,1.3488,1.3806
+Atlantic mainland,divider,0.1,1,1.1911,0.9916,1.1766,1.2069
+Atlantic mainland,box,1.0,50,1.2941,0.9994,,
+Atlantic mainland,box,10.0,50,1.2052,0.9986,,
+Atlantic mainland,box,1.0,10,1.3253,1.0,,
+Atlantic mainland,box,0.1,1,1.2029,0.9998,,
+Atlantic Cape Breton,divider,1.0,50,1.2546,0.9956,,
+Atlantic Cape Breton,divider,10.0,50,1.2759,0.9726,,
+Atlantic Cape Breton,divider,1.0,10,1.2401,0.9956,1.18,1.2723
+Atlantic Cape Breton,divider,0.1,1,1.1671,0.9874,1.1404,1.1979
+Atlantic Cape Breton,box,1.0,50,1.1927,0.9998,,
+Atlantic Cape Breton,box,10.0,50,1.1491,0.9984,,
+Atlantic Cape Breton,box,1.0,10,1.2001,1.0,,
+Atlantic Cape Breton,box,0.1,1,1.1689,0.9999,,
+Gulf of Maine,divider,1.0,50,1.3967,0.9803,,
+Gulf of Maine,divider,10.0,50,1.2618,0.8657,,
+Gulf of Maine,divider,1.0,10,1.3612,0.9859,1.2469,1.3894
+Gulf of Maine,divider,0.1,1,1.2319,0.9974,1.192,1.277
+Gulf of Maine,box,1.0,50,1.2429,0.9964,,
+Gulf of Maine,box,10.0,50,1.0449,0.9917,,
+Gulf of Maine,box,1.0,10,1.3407,0.9996,,
+Gulf of Maine,box,0.1,1,1.2336,0.9998,,

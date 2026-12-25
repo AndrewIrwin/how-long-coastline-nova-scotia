@@ -6,7 +6,7 @@ It depends on the ruler. With a 50 km ruler, the Atlantic coast of mainland Nova
 
 This repository measures five sections of the coast with rulers from 50 km down to 50 m and estimates the fractal dimension of each. A smooth line has dimension 1, and a more crinkled coast has a higher one. The Atlantic mainland is more crinkled than the Bay of Fundy or Gulf of St. Lawrence coasts.
 
-It then does the same for [Labrador, British Columbia and the three territories](#beyond-nova-scotia), and [counts Canada's sea islands by area](#canadas-sea-islands).
+It then does the same for [Labrador, British Columbia and the three territories](#beyond-nova-scotia), and counts [Canada's sea islands](#canadas-sea-islands) and [Canada's lakes](#canadas-lakes) by area.
 
 ![Map of the coast sections, coast length against ruler size, and fractal dimension by section](results/nova_scotia_coast_fractal.png)
 
@@ -177,6 +177,57 @@ An island here is any piece of land completely surrounded by water that CanVec l
 - **Mislabelled sea.** Much of New Brunswick's sea is labelled "Not Identified" in CanVec. `canada.py` adds it back, so Grand Manan and other islands there are counted.
 - **Blank map sheets.** Three empty offshore map sheets looked like islands and were removed.
 
+## Canada's lakes
+
+CanVec shows **14.8 million lakes and ponds** in Canada, covering about 1.12 million km². About 70% of them are smaller than 0.01 km² (one hectare). The 45 largest hold nearly a quarter of the area.
+
+![Number of lakes by area, and the cumulative count compared with sea islands](results/canada_lakes_by_area.png)
+
+| Area (km²) | Lakes | Of these, intermittent | Total area (km²) |
+|---|---:|---:|---:|
+| Under 0.0001 (100 m²) | 10,729 | 3,539 | 1 |
+| 0.0001–0.001 | 2,945,020 | 75,421 | 1,798 |
+| 0.001–0.01 | 7,383,539 | 649,557 | 27,833 |
+| 0.01–0.1 | 3,637,044 | 400,409 | 112,654 |
+| 0.1–1 | 779,013 | 29,120 | 210,763 |
+| 1–10 | 86,869 | 1,661 | 215,298 |
+| 10–100 | 6,828 | 94 | 162,662 |
+| 100–1,000 | 509 | 2 | 126,459 |
+| 1,000–10,000 | 39 | 0 | 103,110 |
+| Over 10,000 | 6 | 0 | 158,211 |
+| **All** | **14,849,596** | **1,159,803** | **1,118,789** |
+
+Areas are water only, without the islands in each lake. The table with shoreline lengths is [`results/canada_lakes_by_area.csv`](results/canada_lakes_by_area.csv), and the 100 largest lakes are in [`results/canada_largest_lakes.csv`](results/canada_largest_lakes.csv). The full list is too large to include.
+
+### How the count grows as lakes get smaller
+
+Small lakes dominate far more than small islands do. Between 1 and 1,000 km², each tenfold drop in area gives about 13 times as many lakes, compared with about four times as many islands. The curve bends for smaller lakes: between 0.01 and 1 km², each tenfold drop gives about seven times as many. The number of lakes larger than area *A* falls roughly as *A*<sup>−1.11</sup> in the first range and *A*<sup>−0.84</sup> in the second.
+
+As with islands, a 1:50,000 map misses many of the smallest. **Counts above 0.01 km² (4.5 million lakes) are the ones to rely on.**
+
+### What counts as a lake
+
+A lake here is any body of water that CanVec labels "Lake" or "Reservoir", from the Great Lakes down to farm dugouts and prairie sloughs.
+
+- **Border lakes:** Only the Canadian part of the Great Lakes and other shared lakes is counted.
+- **Salt water:** A few inlets that CanVec calls lakes are included, such as Bras d'Or Lake, Lake Melville and Baker Lake.
+- **Intermittent lakes:** These are dry for part of the year and are mostly on the Prairies. British Columbia's data rarely says which lakes are intermittent, so the true number is higher.
+- **Unlabelled water:** CanVec labels much of the water in Alberta and New Brunswick "Not Identified". `lakes.py` counts it as lake unless it is long and narrow like a river, or is sea. Some lakes joined to rivers are lost this way, such as Grand Lake in New Brunswick.
+
+### Joining the pieces
+
+CanVec cuts lakes at the edge of every map sheet, so Great Bear Lake alone comes in hundreds of pieces. `lakes.py` joins pieces that meet along a sheet edge, then pieces that share the same lake ID. Polygons that appear in two provinces' files are used once.
+
+### Checks
+
+| Lakes | This count | Published |
+|---|---:|---:|
+| Over 100 km² | 554 | [565](https://open.canada.ca/data/en/dataset/e2ecb6a6-c9a7-525c-841a-0132c09295eb) |
+| Over 3 km² | 28,485 | [31,752](https://en.wikipedia.org/wiki/List_of_lakes_of_Canada) |
+| 0.1 km² or more | 873,264 | [about 880,000](https://en.wikipedia.org/wiki/List_of_lakes_of_Canada) |
+
+Counting water without islands makes each lake a little smaller here, which may explain some of the difference.
+
 ## Run it yourself
 
 This needs Python 3.10 or later.
@@ -191,11 +242,14 @@ python coastline.py --from-source   # download the government data and rebuild e
 
 python canada.py                 # the other coasts and the islands (about a minute)
 python canada.py --from-source   # rebuild those from CanVec (half an hour or more)
+
+python lakes.py                  # redraw the lakes figure
+python lakes.py --from-source    # count the lakes again from CanVec (an hour or so)
 ```
 
 `coastline.py --from-source` downloads about 140 MB into `downloads/`, which git ignores. The government data may have been updated since, so results could shift slightly. It also re-runs the estuary and CanVec comparisons.
 
-`canada.py --from-source` reads about 6 GB from the federal server, keeps only the sea polygons, and needs several gigabytes of memory.
+`canada.py --from-source` reads about 6 GB from the federal server, keeps only the sea polygons, and needs several gigabytes of memory. `lakes.py --from-source` reads about 7 GB and needs about 12 GB of memory.
 
 To cut the coast somewhere else, change the coordinates in `CUTS` at the top of `coastline.py` and run it with `--from-source`.
 
@@ -205,17 +259,18 @@ To cut the coast somewhere else, change the coordinates in `CUTS` at the top of 
 |---|---|
 | `coastline.py` | The Nova Scotia analysis, and the measuring methods |
 | `canada.py` | The other coasts and the island count |
+| `lakes.py` | The lake count |
 | `data/nova_scotia_coast_sections.geojson.zip` | The six Nova Scotia sections at full detail, longitude and latitude (6 MB) |
 | `data/canada_coast_sections.geojson.zip` | The five other mainland coasts, simplified by 15 m (2 MB) |
 | `data/canada_sea_islands.csv.gz` | One row for each sea island (1 MB) |
-| `results/` | Tables and figures written by the two scripts. Files starting `canada_` come from `canada.py` |
+| `results/` | Tables and figures written by the scripts. Files starting `canada_` come from `canada.py` and `lakes.py` |
 
 ## Data sources and licences
 
 Data downloaded 24 December 2026.
 
 - [Nova Scotia Topographic DataBase – Water Features (Line Layer)](https://data.novascotia.ca/datasets/fpca-jrmt). Contains information licensed under the [Open Government Licence – Nova Scotia](https://support.novascotia.ca/services/open-data-portal-licence). The file in `data/` is adapted from this source.
-- [CanVec Series – Hydrographic Features, 1:50,000](https://open.canada.ca/data/en/dataset/9d96e8c9-22fe-4ad2-b5e8-94a6991b744b), Natural Resources Canada. Contains information licensed under the [Open Government Licence – Canada](https://open.canada.ca/en/open-government-licence-canada). The `canada_` files in `data/` are adapted from this source. For Nova Scotia it is used for comparison only.
+- [CanVec Series – Hydrographic Features, 1:50,000](https://open.canada.ca/data/en/dataset/9d96e8c9-22fe-4ad2-b5e8-94a6991b744b), Natural Resources Canada. Contains information licensed under the [Open Government Licence – Canada](https://open.canada.ca/en/open-government-licence-canada). The `canada_` files in `data/` and `results/` are adapted from this source. For Nova Scotia it is used for comparison only.
 
 ## Licence
 

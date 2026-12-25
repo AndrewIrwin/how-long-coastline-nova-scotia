@@ -401,7 +401,7 @@ def draw(sections, lengths, fits):
     e.legend([Line2D([], [], marker="o", ls="", color="#444"),
               Line2D([], [], marker="o", ls="", mfc="white", mec="#444")],
              ["divider", "box"], loc="lower right")
-    fig.savefig(RESULTS / "nova_scotia_coast_fractal.png", dpi=200, bbox_inches="tight")
+    fig.savefig(RESULTS / "nova_scotia_coast_fractal.png", dpi=140, bbox_inches="tight")
     plt.close(fig)
 
 
